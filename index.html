@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link src="stylesheet" href="style.css"/>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQC - Super Quant Coders | NIT Jalandhar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,245,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Glowing Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float-orb 15s ease-in-out infinite;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,245,255,0.4), transparent);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(138,43,226,0.4), transparent);
+            bottom: -250px;
+            right: -250px;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0,255,136,0.3), transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, -100px) scale(1.1); }
+            66% { transform: translate(-100px, 100px) scale(0.9); }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 30, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,245,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00f5ff, #00ff88, #00f5ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 3s linear infinite;
+            text-shadow: 0 0 30px rgba(0,245,255,0.5);
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s;
+            position: relative;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #00f5ff;
+            text-shadow: 0 0 20px rgba(0,245,255,0.8);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+            transition: width 0.4s;
+            border-radius: 2px;
+            box-shadow: 0 0 10px #00f5ff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00f5ff, #fff, #00ff88, #fff, #00f5ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 4s linear infinite;
+            text-shadow: 0 0 80px rgba(0,245,255,0.5);
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+            color: #00f5ff;
+            text-shadow: 0 0 20px rgba(0,245,255,0.6);
+            font-weight: 300;
+            letter-spacing: 8px;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+            color: #00ff88;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #00f5ff, #00ff88);
+            color: #000;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 30px rgba(0,245,255,0.5);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,245,255,0.7), 0 0 50px rgba(0,255,136,0.5);
+        }
+
+        /* Code Rain Effect */
+        .code-rain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.15;
+        }
+
+        .code-column {
+            position: absolute;
+            top: -100%;
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            color: #00f5ff;
+            text-shadow: 0 0 10px #00f5ff;
+            animation: fall linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes fall {
+            to {
+                top: 100%;
+            }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0,245,255,0.6), transparent);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+            box-shadow: 0 0 20px rgba(0,245,255,0.8);
+        }
+
+        .particle:nth-child(1) { 
+            width: 100px; height: 100px; 
+            left: 10%; 
+            animation-delay: 0s; 
+            animation-duration: 18s;
+        }
+        .particle:nth-child(2) { 
+            width: 80px; height: 80px; 
+            left: 25%; 
+            animation-delay: 3s; 
+            animation-duration: 22s;
+            background: radial-gradient(circle, rgba(0,255,136,0.6), transparent);
+            box-shadow: 0 0 20px rgba(0,255,136,0.8);
+        }
+        .particle:nth-child(3) { 
+            width: 120px; height: 120px; 
+            left: 50%; 
+            animation-delay: 6s; 
+            animation-duration: 25s;
+        }
+        .particle:nth-child(4) { 
+            width: 90px; height: 90px; 
+            left: 70%; 
+            animation-delay: 9s; 
+            animation-duration: 20s;
+            background: radial-gradient(circle, rgba(138,43,226,0.6), transparent);
+            box-shadow: 0 0 20px rgba(138,43,226,0.8);
+        }
+        .particle:nth-child(5) { 
+            width: 110px; height: 110px; 
+            left: 85%; 
+            animation-delay: 12s; 
+            animation-duration: 23s;
+        }
+        .particle:nth-child(6) { 
+            width: 70px; height: 70px; 
+            left: 40%; 
+            animation-delay: 15s; 
+            animation-duration: 19s;
+            background: radial-gradient(circle, rgba(0,255,136,0.6), transparent);
+            box-shadow: 0 0 20px rgba(0,255,136,0.8);
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1); 
+                opacity: 0.3; 
+            }
+            25% {
+                transform: translateY(-150px) translateX(50px) rotate(90deg) scale(1.2);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: translateY(-100px) translateX(-50px) rotate(180deg) scale(0.8); 
+                opacity: 0.8; 
+            }
+            75% {
+                transform: translateY(-200px) translateX(30px) rotate(270deg) scale(1.1);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: rgba(10, 10, 30, 0.6);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .about h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #00f5ff, #00ff88);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 3s linear infinite;
+            text-shadow: 0 0 30px rgba(0,245,255,0.3);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: reveal 1s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        .about-content p {
+            background: rgba(0,245,255,0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0,245,255,0.2);
+            margin-bottom: 2rem;
+            transition: all 0.4s;
+        }
+
+        .about-content p:hover {
+            background: rgba(0,245,255,0.1);
+            border-color: rgba(0,245,255,0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,245,255,0.2);
+        }
+
+        @keyframes reveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Events Section */
+        .events {
+            padding: 5rem 5%;
+        }
+
+        .events h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #00f5ff, #00ff88);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 3s linear infinite;
+            text-shadow: 0 0 30px rgba(0,245,255,0.3);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, rgba(0,245,255,0.1), rgba(0,255,136,0.1));
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(0,245,255,0.3);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(0,245,255,0.1) 50%, 
+                transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .event-card:hover::before {
+            top: 100%;
+            left: 100%;
+        }
+
+        .event-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0,245,255,0.4),
+                        0 0 80px rgba(0,255,136,0.2);
+            border-color: #00f5ff;
+        }
+
+        .event-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            color: #00f5ff;
+            text-shadow: 0 0 20px rgba(0,245,255,0.5);
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+
+        .event-card p {
+            opacity: 0.95;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            font-size: 1.05rem;
+        }
+
+        .event-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            opacity: 0.8;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 5rem 5%;
+            background: rgba(10, 10, 30, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .team h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #00f5ff, #00ff88);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 3s linear infinite;
+            text-shadow: 0 0 30px rgba(0,245,255,0.3);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: all 0.5s;
+            padding: 2rem;
+            border-radius: 20px;
+            background: rgba(0,245,255,0.05);
+            border: 2px solid transparent;
+        }
+
+        .team-member:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(0,245,255,0.1);
+            border-color: rgba(0,245,255,0.5);
+            box-shadow: 0 20px 50px rgba(0,245,255,0.3);
+        }
+
+        .member-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f5ff, #00ff88);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0,245,255,0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .member-photo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(0,245,255,0.6);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(0,245,255,0.9), 0 0 80px rgba(0,255,136,0.5);
+            }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .team-member h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.7rem;
+            color: #00f5ff;
+            text-shadow: 0 0 15px rgba(0,245,255,0.5);
+            font-weight: 700;
+        }
+
+        .team-member p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+            color: #00ff88;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #00f5ff, #00ff88);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 3s linear infinite;
+            text-shadow: 0 0 30px rgba(0,245,255,0.3);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .contact p {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,245,255,0.2), rgba(0,255,136,0.2));
+            border-radius: 50%;
+            font-size: 2.5rem;
+            transition: all 0.4s;
+            border: 2px solid rgba(0,245,255,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #00f5ff, #00ff88);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .social-links a:hover::before {
+            opacity: 1;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-10px) rotate(360deg) scale(1.2);
+            box-shadow: 0 15px 40px rgba(0,245,255,0.6);
+            border-color: #00f5ff;
+        }
+
+        .social-links a span {
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s;
+        }
+
+        .social-links a:hover span {
+            filter: invert(1);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 30, 0.9);
+            text-align: center;
+            padding: 3rem;
+            margin-top: 5rem;
+            border-top: 2px solid rgba(0,245,255,0.3);
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        footer p:first-child {
+            font-weight: 600;
+            color: #00f5ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .events-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about h2,
+            .events h2,
+            .team h2,
+            .contact h2 {
+                font-size: 2.5rem;
+            }
+
+            .social-links {
+                gap: 2rem;
+            }
+
+            .orb {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SQC</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="code-rain" id="codeRain"></div>
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <h1>SQC</h1>
+            <p class="subtitle">SUPER QUANT CODERS</p>
+            <p class="tagline">Code. Compete. Conquer.</p>
+            <a href="#about" class="cta-button">Explore Our World</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About SQC</h2>
+        <div class="about-content">
+            <p>
+                <strong>Super Quant Coders (SQC)</strong> is the premier coding club of NIT Jalandhar, where innovation meets excellence. 
+                We are a community of passionate programmers, problem solvers, and tech enthusiasts dedicated to pushing 
+                the boundaries of what's possible with code.
+            </p>
+            <p>
+                From organizing intense hackathons and competitive programming contests to hosting cutting-edge workshops 
+                and industry expert talks, SQC provides the perfect platform for students to sharpen their skills, 
+                collaborate on exciting projects, and stay ahead in the ever-evolving world of technology.
+            </p>
+            <p>
+                Whether you're just beginning your coding journey or you're a seasoned developer looking to level up, 
+                SQC welcomes you to join our vibrant community. Together, we learn, build, and conquer!
+            </p>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <h2>Our Epic Events</h2>
+        <div class="events-grid">
+            <div class="event-card">
+                <span class="icon">⚡</span>
+                <h3>CodeStorm</h3>
+                <p>
+                    Our flagship 24-hour hackathon where brilliant minds collide to create groundbreaking solutions. 
+                    Compete with the best, win amazing prizes, and get noticed by top tech companies!
+                </p>
+            </div>
+            <div class="event-card">
+                <span class="icon">🏆</span>
+                <h3>Weekly Contests</h3>
+                <p>
+                    Challenge yourself with our regular competitive programming contests on platforms like Codeforces, 
+                    CodeChef, and LeetCode. Climb the leaderboard and sharpen your algorithmic thinking!
+                </p>
+            </div>
+            <div class="event-card">
+                <span class="icon">🎯</span>
+                <h3>Tech Talks</h3>
+                <p>
+                    Learn from industry leaders and alumni through engaging workshops and guest lectures covering 
+                    cutting-edge topics from AI/ML to Web3, Cloud Computing, and beyond!
+                </p>
+            </div>
+            <div class="event-card">
+                <span class="icon">☕</span>
+                <h3>Code & Coffee</h3>
+                <p>
+                    Casual coding sessions where we collaborate on open-source projects, discuss algorithms, 
+                    debug together, and share knowledge over coffee. Perfect for networking and learning!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-photo">P</div>
+                <h3>President</h3>
+                <p>Leading the club to new heights</p>
+            </div>
+            <div class="team-member">
+                <div class="member-photo">VP</div>
+                <h3>Vice President</h3>
+                <p>Supporting and managing operations</p>
+            </div>
+            <div class="team-member">
+                <div class="member-photo">TS</div>
+                <h3>Tech Secretary</h3>
+                <p>Organizing events and workshops</p>
+            </div>
+            <div class="team-member">
+                <div class="member-photo">TL</div>
+                <h3>Team Leads</h3>
+                <p>Guiding project teams</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Connect With Us</h2>
+        <p style="font-size: 1.3rem; margin-bottom: 1rem;">
+            Ready to join the SQC family? Let's code the future together!
+        </p>
+        <p style="opacity: 0.9; font-size: 1.1rem;">
+            📧 Email: sqc@nitj.ac.in | 📱 Phone: +91 XXXXX XXXXX
+        </p>
+        <div class="social-links">
+            <a href="#" title="LinkedIn"><span>📎</span></a>
+            <a href="#" title="GitHub"><span>💻</span></a>
+            <a href="#" title="Instagram"><span>📷</span></a>
+            <a href="#" title="Discord"><span>💬</span></a>
+            <a href="#" title="Twitter"><span>🐦</span></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Super Quant Coders (SQC) - NIT Jalandhar. All rights reserved.</p>
+        <p style="opacity: 0.8; margin-top: 0.7rem; font-size: 1rem;">Empowering coders to shape tomorrow's technology</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll effect for navigation
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.background = 'rgba(10, 10, 30, 0.95)';
+                nav.style.boxShadow = '0 10px 40px rgba(0,0,0,0.8)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 30, 0.8)';
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Code Rain Effect
+        function createCodeRain() {
+            const codeRain = document.getElementById('codeRain');
+            const characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン{}[]()<>/\\|;:@#$%^&*';
+            const columns = Math.floor(window.innerWidth / 30);
+            
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'code-column';
+                column.style.left = `${i * 30}px`;
+                column.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                column.style.animationDelay = `${Math.random() * 5}s`;
+                
+                let text = '';
+                const length = Math.floor(Math.random() * 20) + 10;
+                for (let j = 0; j < length; j++) {
+                    text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+                }
+                column.innerHTML = text;
+                codeRain.appendChild(column);
+            }
+        }
+        
+        createCodeRain();
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all event cards and team members
+        document.querySelectorAll('.event-card, .team-member').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Parallax effect for orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+                orb.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Add typing effect to subtitle
+        const subtitle = document.querySelector('.subtitle');
+        const originalText = subtitle.textContent;
+        subtitle.textContent = '';
+        subtitle.style.opacity = '1';
+        
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < originalText.length) {
+                subtitle.textContent += originalText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        setTimeout(typeWriter, 1000);
+
+        // Add particle click effect
+        document.querySelectorAll('.particle').forEach(particle => {
+            particle.addEventListener('click', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 10);
+            });
+        });
+
+        // Dynamic card tilt effect
+        document.querySelectorAll('.event-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
